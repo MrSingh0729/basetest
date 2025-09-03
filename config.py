@@ -14,4 +14,4 @@ REDIRECT_URI = "http://localhost:5000/callback"
 
 
 BITABLE_APP_TOKEN = "PO5nbmrIlaxY4OsNCg2lKWzLgFf"
-BITABLE_TABLE_ID = "tblNfcwe69GVbkOG"
+BITABLE_TABLE_ID = "tblaZSLJDjuDwRn8"

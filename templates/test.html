@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Factory Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2em;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 2em;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 1.5em;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5em;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        input[type="text"],
+        input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1.5em;
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-top: 0.5em;
+        }
+
+        .date-input {
+            position: relative;
+        }
+
+        .date-input input[type="date"] {
+            padding-right: 30px;
+        }
+
+        .date-input::after {
+            content: "📅";
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Add New Factory Data</h1>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="date">Date:</label>
+                <div class="date-input">
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="note">Select date using the calendar (YYYY-MM-DD format)</div>
+            </div>
+            <div class="form-group">
+                <label for="model">Model:</label>
+                <input type="text" id="model" name="model" required>
+            </div>
+            <div class="form-group">
+                <label for="fpy">FPY (%):</label>
+                <input type="text" id="fpy" name="fpy" required>
+            </div>
+            <div class="form-group">
+                <label for="py">PY (%):</label>
+                <input type="text" id="py" name="py" required>
+            </div>
+            <div class="form-group">
+                <label for="rty">RTY (%):</label>
+                <input type="text" id="rty" name="rty" required>
+            </div>
+            <div class="form-group">
+                <label for="ng_qty">NG_QTY:</label>
+                <input type="number" id="ng_qty" name="ng_qty" required>
+            </div>
+            <div class="form-group">
+                <label for="ng_rate">NG_RATE (%):</label>
+                <input type="text" id="ng_rate" name="ng_rate" required>
+            </div>
+            <div class="form-group">
+                <label for="ndf_qty">NDF_QTY:</label>
+                <input type="number" id="ndf_qty" name="ndf_qty" required>
+            </div>
+            <div class="form-group">
+                <label for="ndf_rate">NDF_RATE (%):</label>
+                <input type="text" id="ndf_rate" name="ndf_rate" required>
+            </div>
+            <div class="form-group">
+                <label for="shift">Shift:</label>
+                <input type="text" id="shift" name="shift" required>
+            </div>
+            <div class="form-group">
+                <label for="station">Station:</label>
+                <input type="text" id="station" name="station" required>
+            </div>
+            <div class="form-group">
+                <label for="input">Input:</label>
+                <input type="text" id="input" name="input" required>
+            </div>
+            <div class="form-group">
+                <label for="fpy_rty">FPY/RTY (%):</label>
+                <input type="text" id="fpy_rty" name="fpy_rty" required placeholder="e.g., 99.5">
+            </div>
+
+            <button type="submit">Add Data</button>
+        </form>
+
+        <a href="/bitable" class="back-link">Back to Dashboard</a>
+    </div>
+
+    <script>
+        // Set today's date as default
+        document.getElementById('date').valueAsDate = new Date();
+
+        // Format date display to MM/DD/YYYY
+        document.getElementById('date').addEventListener('change', function (e) {
+            const date = new Date(e.target.value);
+            const formattedDate = date.toLocaleDateString('en-US');
+            console.log('Selected date:', formattedDate);
+        });
+    </script>
+</body>
+
+</html>
